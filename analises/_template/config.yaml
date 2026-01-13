@@ -1,0 +1,205 @@
+# =============================================================================
+# CONFIGURAÇÃO: [Nome da Análise]
+# =============================================================================
+# TEMPLATE - Copie e customize para sua análise
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# METADADOS (obrigatório)
+# -----------------------------------------------------------------------------
+nome: "[Nome da Análise]"
+versao: "1.0.0"
+descricao: "[Descrição breve do que a análise faz]"
+autor: "[Seu Nome]"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS (obrigatório)
+# -----------------------------------------------------------------------------
+# Liste TODAS as fontes de dados usadas pela análise
+fontes:
+  - nome: "[Nome da Fonte]"
+    tipo: "api"                    # api, arquivo, url
+    url: "https://..."             # URL da fonte
+    endpoint: "/api/endpoint"      # Endpoint específico (se API)
+    arquivo: "dados.xlsx"          # Nome do arquivo (se arquivo)
+    descricao: "[O que contém]"
+    frequencia: "mensal"           # diario, semanal, mensal, anual
+    
+  # Adicione mais fontes conforme necessário
+  # - nome: "Segunda Fonte"
+  #   ...
+
+# -----------------------------------------------------------------------------
+# FILTROS (opcional)
+# -----------------------------------------------------------------------------
+# Documente todos os filtros aplicados aos dados
+filtros:
+  periodo:
+    inicio: 2020
+    fim: 2024
+  
+  geografico:
+    pais: "United States"
+    estados: []                    # Lista vazia = todos
+  
+  # Adicione outros filtros específicos da análise
+  # categorias:
+  #   ...
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS (opcional)
+# -----------------------------------------------------------------------------
+# Parâmetros de cálculo e processamento
+parametros:
+  # Exemplo: chaves de API
+  api_key_env: "API_KEY_VAR"       # Nome da variável de ambiente
+  
+  # Exemplo: paginação
+  page_size: 5000
+  timeout: 120
+  
+  # Adicione parâmetros específicos da análise
+  # ...
+
+# -----------------------------------------------------------------------------
+# OUTPUTS (opcional)
+# -----------------------------------------------------------------------------
+outputs:
+  # Formatos de dados
+  formatos_dados:
+    - "parquet"                    # Formato principal (eficiente)
+    - "xlsx"                       # Para visualização manual
+  
+  # Gráficos
+  formato_graficos: "png"          # png, svg, pdf
+  dpi: 150
+  
+  # Cores (se aplicável)
+  cores:
+    Categoria1: "#ff7f0e"
+    Categoria2: "#1f77b4"
+    # ...
+
+# -----------------------------------------------------------------------------
+# VALIDAÇÃO (opcional)
+# -----------------------------------------------------------------------------
+# Regras para validar os dados processados
+validacao:
+  # Exemplo: valores esperados
+  valor_minimo: 0
+  valor_maximo: 1000
+  
+  # Exemplo: registros obrigatórios
+  registros_minimos: 100
+
+# -----------------------------------------------------------------------------
+# NOTAS (opcional)
+# -----------------------------------------------------------------------------
+notas:
+  - "[Nota importante sobre os dados ou metodologia]"
+  - "[Limitações conhecidas]"
+  - "[Premissas adotadas]"
+
+# CONFIGURAÇÃO: [Nome da Análise]
+# =============================================================================
+# TEMPLATE - Copie e customize para sua análise
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# METADADOS (obrigatório)
+# -----------------------------------------------------------------------------
+nome: "[Nome da Análise]"
+versao: "1.0.0"
+descricao: "[Descrição breve do que a análise faz]"
+autor: "[Seu Nome]"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS (obrigatório)
+# -----------------------------------------------------------------------------
+# Liste TODAS as fontes de dados usadas pela análise
+fontes:
+  - nome: "[Nome da Fonte]"
+    tipo: "api"                    # api, arquivo, url
+    url: "https://..."             # URL da fonte
+    endpoint: "/api/endpoint"      # Endpoint específico (se API)
+    arquivo: "dados.xlsx"          # Nome do arquivo (se arquivo)
+    descricao: "[O que contém]"
+    frequencia: "mensal"           # diario, semanal, mensal, anual
+    
+  # Adicione mais fontes conforme necessário
+  # - nome: "Segunda Fonte"
+  #   ...
+
+# -----------------------------------------------------------------------------
+# FILTROS (opcional)
+# -----------------------------------------------------------------------------
+# Documente todos os filtros aplicados aos dados
+filtros:
+  periodo:
+    inicio: 2020
+    fim: 2024
+  
+  geografico:
+    pais: "United States"
+    estados: []                    # Lista vazia = todos
+  
+  # Adicione outros filtros específicos da análise
+  # categorias:
+  #   ...
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS (opcional)
+# -----------------------------------------------------------------------------
+# Parâmetros de cálculo e processamento
+parametros:
+  # Exemplo: chaves de API
+  api_key_env: "API_KEY_VAR"       # Nome da variável de ambiente
+  
+  # Exemplo: paginação
+  page_size: 5000
+  timeout: 120
+  
+  # Adicione parâmetros específicos da análise
+  # ...
+
+# -----------------------------------------------------------------------------
+# OUTPUTS (opcional)
+# -----------------------------------------------------------------------------
+outputs:
+  # Formatos de dados
+  formatos_dados:
+    - "parquet"                    # Formato principal (eficiente)
+    - "xlsx"                       # Para visualização manual
+  
+  # Gráficos
+  formato_graficos: "png"          # png, svg, pdf
+  dpi: 150
+  
+  # Cores (se aplicável)
+  cores:
+    Categoria1: "#ff7f0e"
+    Categoria2: "#1f77b4"
+    # ...
+
+# -----------------------------------------------------------------------------
+# VALIDAÇÃO (opcional)
+# -----------------------------------------------------------------------------
+# Regras para validar os dados processados
+validacao:
+  # Exemplo: valores esperados
+  valor_minimo: 0
+  valor_maximo: 1000
+  
+  # Exemplo: registros obrigatórios
+  registros_minimos: 100
+
+# -----------------------------------------------------------------------------
+# NOTAS (opcional)
+# -----------------------------------------------------------------------------
+notas:
+  - "[Nota importante sobre os dados ou metodologia]"
+  - "[Limitações conhecidas]"
+  - "[Premissas adotadas]"
+

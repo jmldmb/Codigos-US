@@ -1,0 +1,201 @@
+# =============================================================================
+# CONFIGURAÇÃO: Carga/Demanda - PJM
+# =============================================================================
+
+# Metadados
+nome: "Carga/Demanda - PJM"
+versao: "1.0.0"
+descricao: "Análise de carga/demanda horária do PJM com geração por fonte e carga líquida"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API - Region Data"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/rto/region-data/data"
+    descricao: "Carga, geração líquida e intercâmbio por RTO"
+    frequencia: "horaria"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+  
+  - nome: "EIA API - Fuel Type Data"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/rto/fuel-type-data/data"
+    descricao: "Geração por fonte/combustível por RTO"
+    frequencia: "horaria"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    inicio: "2024-01-01"
+    fim: "2024-12-31"
+  
+  # RTO específico desta análise
+  rto: "PJM"
+  rto_code: "PJM"
+  
+  frequencia: "hourly"
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  page_size: 5000
+  timeout: 120
+  
+  # Mapeamento de fontes/combustíveis
+  fuel_types:
+    COL: "Coal"
+    NG: "Natural Gas"
+    NUC: "Nuclear"
+    OIL: "Petroleum"
+    OTH: "Other"
+    SUN: "Solar"
+    WAT: "Hydro"
+    WND: "Wind"
+  
+  # Fontes não controláveis (para cálculo de carga líquida)
+  fontes_nao_controlaveis:
+    - "Solar"
+    - "Wind"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por fonte
+  cores_fontes:
+    Coal: "#2c3e50"
+    "Natural Gas": "#3498db"
+    Nuclear: "#e74c3c"
+    Petroleum: "#95a5a6"
+    Other: "#7f8c8d"
+    Solar: "#f39c12"
+    Hydro: "#1abc9c"
+    Wind: "#27ae60"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "PJM é um dos maiores RTOs dos EUA (13 estados + DC)"
+  - "Carga líquida = Demanda - (Geração Solar + Geração Eólica)"
+  - "Balanço: Demanda (D) = Geração Líquida (NG) + Intercâmbio (TI)"
+  - "Intercâmbio positivo = exportação, negativo = importação"
+
+
+# =============================================================================
+
+# Metadados
+nome: "Carga/Demanda - PJM"
+versao: "1.0.0"
+descricao: "Análise de carga/demanda horária do PJM com geração por fonte e carga líquida"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API - Region Data"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/rto/region-data/data"
+    descricao: "Carga, geração líquida e intercâmbio por RTO"
+    frequencia: "horaria"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+  
+  - nome: "EIA API - Fuel Type Data"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/rto/fuel-type-data/data"
+    descricao: "Geração por fonte/combustível por RTO"
+    frequencia: "horaria"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    inicio: "2024-01-01"
+    fim: "2024-12-31"
+  
+  # RTO específico desta análise
+  rto: "PJM"
+  rto_code: "PJM"
+  
+  frequencia: "hourly"
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  page_size: 5000
+  timeout: 120
+  
+  # Mapeamento de fontes/combustíveis
+  fuel_types:
+    COL: "Coal"
+    NG: "Natural Gas"
+    NUC: "Nuclear"
+    OIL: "Petroleum"
+    OTH: "Other"
+    SUN: "Solar"
+    WAT: "Hydro"
+    WND: "Wind"
+  
+  # Fontes não controláveis (para cálculo de carga líquida)
+  fontes_nao_controlaveis:
+    - "Solar"
+    - "Wind"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por fonte
+  cores_fontes:
+    Coal: "#2c3e50"
+    "Natural Gas": "#3498db"
+    Nuclear: "#e74c3c"
+    Petroleum: "#95a5a6"
+    Other: "#7f8c8d"
+    Solar: "#f39c12"
+    Hydro: "#1abc9c"
+    Wind: "#27ae60"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "PJM é um dos maiores RTOs dos EUA (13 estados + DC)"
+  - "Carga líquida = Demanda - (Geração Solar + Geração Eólica)"
+  - "Balanço: Demanda (D) = Geração Líquida (NG) + Intercâmbio (TI)"
+  - "Intercâmbio positivo = exportação, negativo = importação"
+

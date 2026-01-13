@@ -1,0 +1,227 @@
+# =============================================================================
+# CONFIGURAÇÃO: Capacidade Instalada Histórica
+# =============================================================================
+
+# Metadados
+nome: "Capacidade Instalada Histórica"
+versao: "1.0.0"
+descricao: "Série temporal da capacidade instalada nos EUA por fonte (1990-2024)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API v2"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/state-electricity-profiles/capability/data"
+    descricao: "Dados de capacidade de geração por estado, fonte e tipo de produtor"
+    frequencia: "anual"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+# IMPORTANTE: Estes filtros evitam dupla contagem dos dados
+filtros:
+  periodo:
+    inicio: 1990
+    fim: 2024
+  
+  geografico:
+    # Usar apenas "United States" (total nacional)
+    # NÃO somar estados individualmente (causaria dupla contagem)
+    state_description: "United States"
+  
+  produtor:
+    # Usar apenas "All sectors" (total de todos os produtores)
+    # NÃO somar Electric Utility + IPP (causaria dupla contagem)
+    producer_type_description: "All sectors"
+  
+  fontes_energia:
+    # Usar apenas fontes principais (sem " - " no nome)
+    # Os subtipos (Natural Gas - CC, Solar - PV) são detalhamentos
+    # As fontes principais já são os totais
+    excluir_subtipos: true
+    excluir_total: true  # Excluir categoria "All"
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"  # Variável de ambiente para API key
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  # Paginação
+  page_size: 5000
+  timeout: 120
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  graficos:
+    - area_empilhada
+    - evolucao_fontes
+    - percentual
+    - comparacao
+  
+  # Cores por fonte
+  cores:
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Wind: "#2ca02c"
+    Solar: "#ffcc00"
+    Hydroelectric: "#1f77b4"
+    Petroleum: "#8c564b"
+    Battery: "#e377c2"
+    Pumped Storage: "#17becf"
+    Other Biomass: "#bcbd22"
+    Geothermal: "#d62728"
+    Wood: "#7f7f7f"
+    Other Gas: "#aec7e8"
+    Other: "#c7c7c7"
+
+# -----------------------------------------------------------------------------
+# VALIDAÇÃO
+# -----------------------------------------------------------------------------
+validacao:
+  # Capacidade total esperada (ordem de grandeza)
+  capacidade_total_2024_min_gw: 1000
+  capacidade_total_2024_max_gw: 2500
+  
+  # Anos que devem existir
+  anos_obrigatorios: [1990, 2000, 2010, 2020, 2024]
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Capacidade em 'nameplate capacity' (capacidade de placa)"
+  - "Inclui todas as fontes de geração: utilities + IPPs + autoproducers"
+  - "Dados históricos podem ser revisados pela EIA anualmente"
+  - "Subtipos de tecnologia (ex: Natural Gas - CC) NÃO são somados aos totais"
+
+# CONFIGURAÇÃO: Capacidade Instalada Histórica
+# =============================================================================
+
+# Metadados
+nome: "Capacidade Instalada Histórica"
+versao: "1.0.0"
+descricao: "Série temporal da capacidade instalada nos EUA por fonte (1990-2024)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API v2"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/state-electricity-profiles/capability/data"
+    descricao: "Dados de capacidade de geração por estado, fonte e tipo de produtor"
+    frequencia: "anual"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+# IMPORTANTE: Estes filtros evitam dupla contagem dos dados
+filtros:
+  periodo:
+    inicio: 1990
+    fim: 2024
+  
+  geografico:
+    # Usar apenas "United States" (total nacional)
+    # NÃO somar estados individualmente (causaria dupla contagem)
+    state_description: "United States"
+  
+  produtor:
+    # Usar apenas "All sectors" (total de todos os produtores)
+    # NÃO somar Electric Utility + IPP (causaria dupla contagem)
+    producer_type_description: "All sectors"
+  
+  fontes_energia:
+    # Usar apenas fontes principais (sem " - " no nome)
+    # Os subtipos (Natural Gas - CC, Solar - PV) são detalhamentos
+    # As fontes principais já são os totais
+    excluir_subtipos: true
+    excluir_total: true  # Excluir categoria "All"
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"  # Variável de ambiente para API key
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  # Paginação
+  page_size: 5000
+  timeout: 120
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  graficos:
+    - area_empilhada
+    - evolucao_fontes
+    - percentual
+    - comparacao
+  
+  # Cores por fonte
+  cores:
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Wind: "#2ca02c"
+    Solar: "#ffcc00"
+    Hydroelectric: "#1f77b4"
+    Petroleum: "#8c564b"
+    Battery: "#e377c2"
+    Pumped Storage: "#17becf"
+    Other Biomass: "#bcbd22"
+    Geothermal: "#d62728"
+    Wood: "#7f7f7f"
+    Other Gas: "#aec7e8"
+    Other: "#c7c7c7"
+
+# -----------------------------------------------------------------------------
+# VALIDAÇÃO
+# -----------------------------------------------------------------------------
+validacao:
+  # Capacidade total esperada (ordem de grandeza)
+  capacidade_total_2024_min_gw: 1000
+  capacidade_total_2024_max_gw: 2500
+  
+  # Anos que devem existir
+  anos_obrigatorios: [1990, 2000, 2010, 2020, 2024]
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Capacidade em 'nameplate capacity' (capacidade de placa)"
+  - "Inclui todas as fontes de geração: utilities + IPPs + autoproducers"
+  - "Dados históricos podem ser revisados pela EIA anualmente"
+  - "Subtipos de tecnologia (ex: Natural Gas - CC) NÃO são somados aos totais"
+

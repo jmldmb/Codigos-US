@@ -1,0 +1,183 @@
+# =============================================================================
+# CONFIGURAÇÃO: Preços Retail (Varejo por Estado/Setor)
+# =============================================================================
+
+# Metadados
+nome: "Preços Retail"
+versao: "1.0.0"
+descricao: "Preços de varejo de eletricidade por estado e setor nos EUA (EIA API)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API - Retail Sales"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/retail-sales/data"
+    descricao: "Preços e vendas de eletricidade por estado e setor"
+    frequencia: "mensal"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    inicio: 2024
+    fim: 2025
+    # Histórico disponível: 2001-presente
+    # Nota: 2026 ainda não disponível (dados mensais com delay)
+  
+  # Setores de interesse
+  setores:
+    - "RES"  # Residencial
+    - "COM"  # Comercial
+    - "IND"  # Industrial
+    - "ALL"  # Total (todos os setores)
+  
+  # Estados de interesse (null = todos)
+  estados: null
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  page_size: 5000
+  timeout: 120
+  
+  # Mapeamento de setores
+  setor_nomes:
+    RES: "Residencial"
+    COM: "Comercial"
+    IND: "Industrial"
+    ALL: "Total"
+    OTH: "Outros"
+    TRA: "Transporte"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por setor
+  cores:
+    Residencial: "#e74c3c"
+    Comercial: "#3498db"
+    Industrial: "#2ecc71"
+    Total: "#9b59b6"
+    Outros: "#95a5a6"
+    Transporte: "#f39c12"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Preços de varejo por estado e setor"
+  - "Unidade: cents/kWh"
+  - "Frequência: mensal"
+  - "Fonte: EIA API v2 - retail-sales"
+  - "Período: 2024-2025 (2026 ainda não disponível)"
+
+
+# =============================================================================
+
+# Metadados
+nome: "Preços Retail"
+versao: "1.0.0"
+descricao: "Preços de varejo de eletricidade por estado e setor nos EUA (EIA API)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API - Retail Sales"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/retail-sales/data"
+    descricao: "Preços e vendas de eletricidade por estado e setor"
+    frequencia: "mensal"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    inicio: 2024
+    fim: 2025
+    # Histórico disponível: 2001-presente
+    # Nota: 2026 ainda não disponível (dados mensais com delay)
+  
+  # Setores de interesse
+  setores:
+    - "RES"  # Residencial
+    - "COM"  # Comercial
+    - "IND"  # Industrial
+    - "ALL"  # Total (todos os setores)
+  
+  # Estados de interesse (null = todos)
+  estados: null
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  page_size: 5000
+  timeout: 120
+  
+  # Mapeamento de setores
+  setor_nomes:
+    RES: "Residencial"
+    COM: "Comercial"
+    IND: "Industrial"
+    ALL: "Total"
+    OTH: "Outros"
+    TRA: "Transporte"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por setor
+  cores:
+    Residencial: "#e74c3c"
+    Comercial: "#3498db"
+    Industrial: "#2ecc71"
+    Total: "#9b59b6"
+    Outros: "#95a5a6"
+    Transporte: "#f39c12"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Preços de varejo por estado e setor"
+  - "Unidade: cents/kWh"
+  - "Frequência: mensal"
+  - "Fonte: EIA API v2 - retail-sales"
+  - "Período: 2024-2025 (2026 ainda não disponível)"
+

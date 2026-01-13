@@ -1,0 +1,116 @@
+# =============================================================================
+# CONFIGURAÇÃO: Capacidade Histórica por Usina
+# =============================================================================
+
+# Metadados
+nome: "Capacidade Histórica por Usina"
+versao: "1.0.0"
+descricao: "Série temporal de capacidade instalada por usina nos EUA (API EIA)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API - Operating Generator Capacity"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/operating-generator-capacity/data"
+    descricao: "Inventário de geradores operacionais nos EUA (Forms EIA-860, EIA-860M)"
+    frequencia: "mensal"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    # MVP: 5 anos para validação do conceito
+    inicio: 2020
+    fim: 2024
+    # Histórico completo (após validação): 2008-2025
+  
+  # Filtros opcionais (null = todos)
+  estados: null  # Ex: ["TX", "CA", "FL"]
+  tecnologias: null  # Ex: ["Solar Photovoltaic", "Onshore Wind Turbine"]
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  # Paginação (dataset grande: ~4.5M registros total)
+  page_size: 5000
+  timeout: 120
+  
+  # Campos a buscar
+  campos:
+    - "nameplate-capacity-mw"
+    - "net-summer-capacity-mw"
+  
+  # Agrupamento de tecnologias
+  grupos_tecnologia:
+    Solar:
+      - "Solar Photovoltaic"
+      - "Solar Thermal with Energy Storage"
+      - "Solar Thermal without Energy Storage"
+    
+    Wind:
+      - "Onshore Wind Turbine"
+      - "Offshore Wind Turbine"
+    
+    Battery:
+      - "Batteries"
+      - "Battery Storage"
+    
+    Natural Gas:
+      - "Natural Gas Fired Combined Cycle"
+      - "Natural Gas Fired Combustion Turbine"
+      - "Natural Gas Internal Combustion Engine"
+      - "Natural Gas Steam Turbine"
+    
+    Coal:
+      - "Conventional Steam Coal"
+    
+    Nuclear:
+      - "Nuclear"
+    
+    Hydro:
+      - "Conventional Hydroelectric"
+      - "Pumped Storage"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por grupo de tecnologia
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Battery: "#e377c2"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Dados históricos de capacidade por gerador individual"
+  - "Período MVP: 2020-2024 (5 anos para validação)"
+  - "Período completo disponível: 2008-2025"
+  - "Fonte: Forms EIA-860 e EIA-860M"
+  - "Pode ser comparado com dados de cap_projetada (EIA-860M snapshot)"
+

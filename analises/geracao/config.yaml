@@ -1,0 +1,255 @@
+# =============================================================================
+# CONFIGURAÇÃO: Geração de Energia por Usina
+# =============================================================================
+
+# Metadados
+nome: "Geração de Energia por Usina"
+versao: "1.0.0"
+descricao: "Série temporal de geração de energia por usina nos EUA (API EIA facility-fuel)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API - Facility Fuel"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/facility-fuel/data"
+    descricao: "Geração e consumo de combustível por usina (Form EIA-923)"
+    frequencia: "mensal/anual"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    # MVP: 5 anos para validação do conceito
+    inicio: 2020
+    fim: 2024
+    # Histórico completo (após validação): 2001-2024
+  
+  frequencia: "annual"  # "monthly" ou "annual"
+  
+  # Filtros opcionais (null = todos)
+  estados: null  # Ex: ["TX", "CA", "FL"]
+  combustiveis: null  # Ex: ["NG", "SUN", "WND"]
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  # Paginação
+  page_size: 5000
+  timeout: 120
+  
+  # Campos a buscar
+  campos:
+    - "generation"
+    - "gross-generation"
+  
+  # Agrupamento de combustíveis/fontes
+  grupos_fonte:
+    Solar:
+      - "SUN"
+      - "Solar"
+    
+    Wind:
+      - "WND"
+      - "Wind"
+    
+    Natural Gas:
+      - "NG"
+      - "Natural Gas"
+    
+    Coal:
+      - "COL"
+      - "BIT"
+      - "SUB"
+      - "LIG"
+      - "Coal"
+    
+    Nuclear:
+      - "NUC"
+      - "Nuclear"
+    
+    Hydro:
+      - "WAT"
+      - "HYC"
+      - "Hydro"
+      - "Water"
+    
+    Petroleum:
+      - "DFO"
+      - "RFO"
+      - "Petroleum"
+    
+    Battery:
+      - "MWH"
+      - "Battery"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por grupo de fonte
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Battery: "#e377c2"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Petroleum: "#8c564b"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Dados de geração por usina individual"
+  - "Período MVP: 2020-2024 (5 anos para validação)"
+  - "Período completo disponível: 2001-2024"
+  - "Fonte: Form EIA-923"
+  - "Pode ser combinado com cap_historica para calcular fator de capacidade"
+
+# CONFIGURAÇÃO: Geração de Energia por Usina
+# =============================================================================
+
+# Metadados
+nome: "Geração de Energia por Usina"
+versao: "1.0.0"
+descricao: "Série temporal de geração de energia por usina nos EUA (API EIA facility-fuel)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA API - Facility Fuel"
+    tipo: "api"
+    url: "https://api.eia.gov/v2/"
+    endpoint: "electricity/facility-fuel/data"
+    descricao: "Geração e consumo de combustível por usina (Form EIA-923)"
+    frequencia: "mensal/anual"
+    documentacao: "https://www.eia.gov/opendata/documentation.php"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    # MVP: 5 anos para validação do conceito
+    inicio: 2020
+    fim: 2024
+    # Histórico completo (após validação): 2001-2024
+  
+  frequencia: "annual"  # "monthly" ou "annual"
+  
+  # Filtros opcionais (null = todos)
+  estados: null  # Ex: ["TX", "CA", "FL"]
+  combustiveis: null  # Ex: ["NG", "SUN", "WND"]
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  api_key_env: "EIA_API_KEY"
+  api_key_default: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+  
+  # Paginação
+  page_size: 5000
+  timeout: 120
+  
+  # Campos a buscar
+  campos:
+    - "generation"
+    - "gross-generation"
+  
+  # Agrupamento de combustíveis/fontes
+  grupos_fonte:
+    Solar:
+      - "SUN"
+      - "Solar"
+    
+    Wind:
+      - "WND"
+      - "Wind"
+    
+    Natural Gas:
+      - "NG"
+      - "Natural Gas"
+    
+    Coal:
+      - "COL"
+      - "BIT"
+      - "SUB"
+      - "LIG"
+      - "Coal"
+    
+    Nuclear:
+      - "NUC"
+      - "Nuclear"
+    
+    Hydro:
+      - "WAT"
+      - "HYC"
+      - "Hydro"
+      - "Water"
+    
+    Petroleum:
+      - "DFO"
+      - "RFO"
+      - "Petroleum"
+    
+    Battery:
+      - "MWH"
+      - "Battery"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por grupo de fonte
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Battery: "#e377c2"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Petroleum: "#8c564b"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Dados de geração por usina individual"
+  - "Período MVP: 2020-2024 (5 anos para validação)"
+  - "Período completo disponível: 2001-2024"
+  - "Fonte: Form EIA-923"
+  - "Pode ser combinado com cap_historica para calcular fator de capacidade"
+

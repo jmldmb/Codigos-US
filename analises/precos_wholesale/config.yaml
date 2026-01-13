@@ -1,0 +1,97 @@
+# =============================================================================
+# CONFIGURAÇÃO: Preços Wholesale (Hub/RTO)
+# =============================================================================
+
+# Metadados
+nome: "Preços Wholesale"
+versao: "1.0.0"
+descricao: "Preços wholesale de eletricidade por hub/RTO nos EUA (EIA ICE Data)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA ICE Electric Data"
+    tipo: "arquivo"
+    url: "https://www.eia.gov/electricity/wholesale/"
+    arquivo_base: "ice_electric-{ano}.xlsx"
+    descricao: "Preços diários de eletricidade por hub (ICE - Intercontinental Exchange)"
+    frequencia: "diaria"
+    documentacao: "https://www.eia.gov/electricity/wholesale/"
+  
+  - nome: "Bloomberg API - ERCOT"
+    tipo: "api"
+    url: "http://10.10.60.147/api/"
+    descricao: "Preços diários do ERCOT via Bloomberg API"
+    frequencia: "diaria"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    inicio: 2024
+    fim: 2026
+    # Histórico disponível: 2001-2026
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  timeout: 60
+  
+  # Mapeamento de hubs para RTOs
+  hub_to_rto:
+    "PJM WH Real Time Peak": "PJM"
+    "Nepool MH DA LMP Peak": "ISO-NE"
+    "NP15 EZ Gen DA LMP Peak": "CAISO-N"
+    "SP15 EZ Gen DA LMP Peak": "CAISO-S"
+    "Indiana Hub RT Peak": "MISO"
+    "Mid C Peak": "BPA"
+    "Palo Verde Peak": "Southwest"
+  
+  # Coluna de preço principal
+  coluna_preco: "Wtd avg price $/MWh"
+  
+  # Configuração API Bloomberg para ERCOT
+  bloomberg_api:
+    url: "http://10.10.60.147/api/"
+    timeout: 60
+    ercot_tickers:
+      "ERCOT North": "ERDNHBNT Index"
+    campo_preco: "PX_LAST"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por RTO
+  cores:
+    PJM: "#1f77b4"
+    "ISO-NE": "#ff7f0e"
+    "CAISO-N": "#2ca02c"
+    "CAISO-S": "#d62728"
+    MISO: "#9467bd"
+    BPA: "#8c564b"
+    Southwest: "#e377c2"
+    ERCOT: "#17becf"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Dados de preços diários de peak (pico) por hub"
+  - "Fonte: ICE (Intercontinental Exchange) via EIA"
+  - "Preços são weighted average (média ponderada por volume)"
+  - "Hubs disponíveis: PJM, ISO-NE, CAISO, MISO, BPA, Southwest"
+  - "ERCOT: Dados obtidos via Bloomberg API (separado do ICE/EIA)"
+  - "Período: 2024-2026"

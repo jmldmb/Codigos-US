@@ -1,0 +1,327 @@
+# ================================================================
+# CONFIGURAÇÃO GLOBAL - SISTEMA DE DADOS DO SETOR ELÉTRICO US
+# ================================================================
+
+# Metadados do projeto
+projeto:
+  nome: "US Power Sector Data System"
+  versao: "1.0.0"
+  descricao: "Captura, armazenamento e processamento de dados do setor elétrico americano"
+
+# ================================================================
+# CONFIGURAÇÃO DE DIRETÓRIOS
+# ================================================================
+diretorios:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  output_charts: "output/charts"
+  output_reports: "output/reports"
+  logs: "logs"
+
+# ================================================================
+# REGIÕES / ISOs CONFIGURADOS
+# ================================================================
+regioes:
+  pjm:
+    nome: "PJM Interconnection"
+    timezone: "America/New_York"
+    estados: ["PA", "NJ", "DE", "MD", "DC", "VA", "WV", "OH", "NC", "IN", "IL", "MI", "KY"]
+    habilitado: true
+    
+  ercot:
+    nome: "Electric Reliability Council of Texas"
+    timezone: "America/Chicago"
+    estados: ["TX"]
+    habilitado: true
+    
+  caiso:
+    nome: "California ISO"
+    timezone: "America/Los_Angeles"
+    estados: ["CA"]
+    habilitado: true
+    
+  miso:
+    nome: "Midcontinent ISO"
+    timezone: "America/Chicago"
+    estados: ["ND", "SD", "NE", "MN", "IA", "WI", "IL", "IN", "MI", "MO", "AR", "LA", "MS"]
+    habilitado: true
+    
+  nyiso:
+    nome: "New York ISO"
+    timezone: "America/New_York"
+    estados: ["NY"]
+    habilitado: true
+    
+  isone:
+    nome: "ISO New England"
+    timezone: "America/New_York"
+    estados: ["CT", "ME", "MA", "NH", "RI", "VT"]
+    habilitado: true
+    
+  spp:
+    nome: "Southwest Power Pool"
+    timezone: "America/Chicago"
+    estados: ["KS", "OK", "NE", "NM", "TX", "AR", "LA", "MO", "MT", "ND", "SD", "WY"]
+    habilitado: true
+
+# ================================================================
+# PROVEDORES DE DADOS
+# ================================================================
+provedores:
+  eia:
+    nome: "U.S. Energy Information Administration"
+    base_url: "https://api.eia.gov/v2/"
+    api_key: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+    timeout: 60
+    habilitado: true
+    
+  noaa:
+    nome: "National Oceanic and Atmospheric Administration"
+    base_url: "https://www.ncei.noaa.gov/cdo-web/api/v2/"
+    api_key: "${NOAA_API_KEY}"
+    timeout: 60
+    habilitado: true
+
+# ================================================================
+# CATEGORIAS DE DADOS (TEMAS)
+# ================================================================
+temas:
+  prices:
+    nome: "Preços de Energia"
+    descricao: "LMP, DAM, RTM, preços nodais e zonais"
+    frequencias: ["5min", "hourly", "daily"]
+    
+  generation:
+    nome: "Geração de Energia"
+    descricao: "Geração por fonte: eólica, solar, térmica, nuclear, hidro"
+    frequencias: ["hourly", "daily"]
+    fontes: ["wind", "solar", "natural_gas", "coal", "nuclear", "hydro", "other"]
+    
+  demand:
+    nome: "Demanda/Carga"
+    descricao: "Demanda real e previsão"
+    frequencias: ["5min", "hourly", "daily"]
+    
+  capacity:
+    nome: "Capacidade Instalada"
+    descricao: "Capacidade por fonte e região"
+    frequencias: ["monthly", "yearly"]
+    
+  reserves:
+    nome: "Reservas"
+    descricao: "Reservas operacionais e regulação"
+    frequencias: ["hourly"]
+    
+  renewables:
+    nome: "Renováveis"
+    descricao: "Curtailment, penetração, capacidade instalada"
+    frequencias: ["hourly", "daily"]
+    
+  weather:
+    nome: "Clima"
+    descricao: "Temperatura, vento, irradiância solar"
+    frequencias: ["hourly", "daily"]
+
+# ================================================================
+# CONFIGURAÇÃO DE LOGGING
+# ================================================================
+logging:
+  nivel: "INFO"
+  formato: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  arquivo: "us_power_system.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# ================================================================
+# CONFIGURAÇÃO DE PROCESSAMENTO
+# ================================================================
+processamento:
+  # Período padrão para captura
+  periodo_padrao:
+    inicio: "2020-01-01"
+    fim: "auto"  # Usa data atual
+    
+  # Cache de dados
+  cache:
+    habilitado: true
+    expiracao_horas: 24
+    
+  # Paralelismo
+  workers: 4
+
+# ================================================================
+# CONFIGURAÇÃO DE SAÍDA
+# ================================================================
+saida:
+  graficos:
+    dpi: 150
+    formato: "png"
+    estilo: "seaborn-v0_8-whitegrid"
+    
+  relatorios:
+    formato: "html"
+    template: "templates/report_template.html"
+
+
+# ================================================================
+
+# Metadados do projeto
+projeto:
+  nome: "US Power Sector Data System"
+  versao: "1.0.0"
+  descricao: "Captura, armazenamento e processamento de dados do setor elétrico americano"
+
+# ================================================================
+# CONFIGURAÇÃO DE DIRETÓRIOS
+# ================================================================
+diretorios:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  output_charts: "output/charts"
+  output_reports: "output/reports"
+  logs: "logs"
+
+# ================================================================
+# REGIÕES / ISOs CONFIGURADOS
+# ================================================================
+regioes:
+  pjm:
+    nome: "PJM Interconnection"
+    timezone: "America/New_York"
+    estados: ["PA", "NJ", "DE", "MD", "DC", "VA", "WV", "OH", "NC", "IN", "IL", "MI", "KY"]
+    habilitado: true
+    
+  ercot:
+    nome: "Electric Reliability Council of Texas"
+    timezone: "America/Chicago"
+    estados: ["TX"]
+    habilitado: true
+    
+  caiso:
+    nome: "California ISO"
+    timezone: "America/Los_Angeles"
+    estados: ["CA"]
+    habilitado: true
+    
+  miso:
+    nome: "Midcontinent ISO"
+    timezone: "America/Chicago"
+    estados: ["ND", "SD", "NE", "MN", "IA", "WI", "IL", "IN", "MI", "MO", "AR", "LA", "MS"]
+    habilitado: true
+    
+  nyiso:
+    nome: "New York ISO"
+    timezone: "America/New_York"
+    estados: ["NY"]
+    habilitado: true
+    
+  isone:
+    nome: "ISO New England"
+    timezone: "America/New_York"
+    estados: ["CT", "ME", "MA", "NH", "RI", "VT"]
+    habilitado: true
+    
+  spp:
+    nome: "Southwest Power Pool"
+    timezone: "America/Chicago"
+    estados: ["KS", "OK", "NE", "NM", "TX", "AR", "LA", "MO", "MT", "ND", "SD", "WY"]
+    habilitado: true
+
+# ================================================================
+# PROVEDORES DE DADOS
+# ================================================================
+provedores:
+  eia:
+    nome: "U.S. Energy Information Administration"
+    base_url: "https://api.eia.gov/v2/"
+    api_key: "HDiMDfuNi8Prk3ve4R8dBhAhTuQg0DG8hQpBQUbq"
+    timeout: 60
+    habilitado: true
+    
+  noaa:
+    nome: "National Oceanic and Atmospheric Administration"
+    base_url: "https://www.ncei.noaa.gov/cdo-web/api/v2/"
+    api_key: "${NOAA_API_KEY}"
+    timeout: 60
+    habilitado: true
+
+# ================================================================
+# CATEGORIAS DE DADOS (TEMAS)
+# ================================================================
+temas:
+  prices:
+    nome: "Preços de Energia"
+    descricao: "LMP, DAM, RTM, preços nodais e zonais"
+    frequencias: ["5min", "hourly", "daily"]
+    
+  generation:
+    nome: "Geração de Energia"
+    descricao: "Geração por fonte: eólica, solar, térmica, nuclear, hidro"
+    frequencias: ["hourly", "daily"]
+    fontes: ["wind", "solar", "natural_gas", "coal", "nuclear", "hydro", "other"]
+    
+  demand:
+    nome: "Demanda/Carga"
+    descricao: "Demanda real e previsão"
+    frequencias: ["5min", "hourly", "daily"]
+    
+  capacity:
+    nome: "Capacidade Instalada"
+    descricao: "Capacidade por fonte e região"
+    frequencias: ["monthly", "yearly"]
+    
+  reserves:
+    nome: "Reservas"
+    descricao: "Reservas operacionais e regulação"
+    frequencias: ["hourly"]
+    
+  renewables:
+    nome: "Renováveis"
+    descricao: "Curtailment, penetração, capacidade instalada"
+    frequencias: ["hourly", "daily"]
+    
+  weather:
+    nome: "Clima"
+    descricao: "Temperatura, vento, irradiância solar"
+    frequencias: ["hourly", "daily"]
+
+# ================================================================
+# CONFIGURAÇÃO DE LOGGING
+# ================================================================
+logging:
+  nivel: "INFO"
+  formato: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  arquivo: "us_power_system.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# ================================================================
+# CONFIGURAÇÃO DE PROCESSAMENTO
+# ================================================================
+processamento:
+  # Período padrão para captura
+  periodo_padrao:
+    inicio: "2020-01-01"
+    fim: "auto"  # Usa data atual
+    
+  # Cache de dados
+  cache:
+    habilitado: true
+    expiracao_horas: 24
+    
+  # Paralelismo
+  workers: 4
+
+# ================================================================
+# CONFIGURAÇÃO DE SAÍDA
+# ================================================================
+saida:
+  graficos:
+    dpi: 150
+    formato: "png"
+    estilo: "seaborn-v0_8-whitegrid"
+    
+  relatorios:
+    formato: "html"
+    template: "templates/report_template.html"
+

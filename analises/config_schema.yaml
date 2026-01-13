@@ -1,0 +1,237 @@
+# =============================================================================
+# SCHEMA DE CONFIGURAÇÃO PARA ANÁLISES
+# =============================================================================
+# Este arquivo documenta o formato padrão para config.yaml de cada análise.
+# Use como referência ao criar novas análises.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# METADADOS (obrigatório)
+# -----------------------------------------------------------------------------
+nome: "Nome da Análise"          # Nome identificador
+versao: "1.0.0"                  # Versão semântica
+descricao: "Descrição breve"     # O que a análise faz
+autor: "Nome do Autor"           # Quem criou/mantém
+ultima_atualizacao: "2026-01-12" # Data da última modificação
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS (obrigatório)
+# -----------------------------------------------------------------------------
+# Lista todas as fontes de dados utilizadas pela análise.
+# Isso garante rastreabilidade e reprodutibilidade.
+fontes:
+  - nome: "Nome da Fonte"
+    tipo: "api|arquivo|url"      # Tipo de fonte
+    url: "https://..."           # URL da fonte (se aplicável)
+    arquivo: "nome_arquivo.xlsx" # Nome do arquivo (se aplicável)
+    endpoint: "/api/v2/..."      # Endpoint da API (se aplicável)
+    descricao: "O que contém"    # Descrição do conteúdo
+    frequencia: "mensal"         # Com que frequência é atualizado
+    
+  - nome: "Segunda Fonte"
+    tipo: "arquivo"
+    arquivo: "dados.parquet"
+    descricao: "Descrição"
+
+# -----------------------------------------------------------------------------
+# FILTROS (opcional)
+# -----------------------------------------------------------------------------
+# Documentação dos filtros aplicados aos dados.
+# Qualquer transformação que reduza o escopo dos dados originais.
+filtros:
+  periodo:
+    inicio: 2020
+    fim: 2030
+  
+  geografico:
+    pais: "United States"
+    estados: []                  # Lista vazia = todos
+    regioes: ["PJM", "ERCOT"]    # Lista específica
+  
+  categorias:
+    status: ["OP", "P", "V"]     # Códigos de status
+    tecnologias: []              # Vazio = todas
+  
+  valores:
+    capacidade_minima_mw: 0      # Filtro numérico
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS (opcional)
+# -----------------------------------------------------------------------------
+# Parâmetros de cálculo e processamento.
+parametros:
+  # Agrupamentos
+  agrupar_tecnologias: true      # Agrupar tecnologias similares
+  grupos_tecnologia:
+    Solar: ["Solar Photovoltaic", "Solar Thermal"]
+    Wind: ["Onshore Wind Turbine", "Offshore Wind Turbine"]
+    
+  # Conversões
+  unidade_capacidade: "GW"       # MW ou GW
+  
+  # Projeções
+  ano_base: 2024
+  horizonte: 2035
+
+# -----------------------------------------------------------------------------
+# OUTPUTS (opcional)
+# -----------------------------------------------------------------------------
+# Configuração dos arquivos de saída.
+outputs:
+  # Formatos de dados
+  formatos_dados: 
+    - "parquet"                  # Formato principal (eficiente)
+    - "xlsx"                     # Para visualização manual
+  
+  # Gráficos
+  formato_graficos: "png"        # png, svg, pdf
+  dpi: 150                       # Resolução
+  
+  # Estilo de gráficos
+  template: "plotly_white"       # Template Plotly
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Battery: "#e377c2"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# VALIDAÇÃO (opcional)
+# -----------------------------------------------------------------------------
+# Regras de validação para os dados processados.
+validacao:
+  capacidade_total_min_gw: 1000  # Capacidade mínima esperada
+  capacidade_total_max_gw: 5000  # Capacidade máxima esperada
+  anos_esperados: [2020, 2025, 2030]  # Anos que devem existir
+
+# -----------------------------------------------------------------------------
+# NOTAS (opcional)
+# -----------------------------------------------------------------------------
+# Qualquer informação adicional relevante.
+notas:
+  - "Dados de 2024 são preliminares"
+  - "Tecnologias agrupadas conforme metodologia EIA"
+  - "Capacidade em nameplate, não summer capacity"
+
+# SCHEMA DE CONFIGURAÇÃO PARA ANÁLISES
+# =============================================================================
+# Este arquivo documenta o formato padrão para config.yaml de cada análise.
+# Use como referência ao criar novas análises.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# METADADOS (obrigatório)
+# -----------------------------------------------------------------------------
+nome: "Nome da Análise"          # Nome identificador
+versao: "1.0.0"                  # Versão semântica
+descricao: "Descrição breve"     # O que a análise faz
+autor: "Nome do Autor"           # Quem criou/mantém
+ultima_atualizacao: "2026-01-12" # Data da última modificação
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS (obrigatório)
+# -----------------------------------------------------------------------------
+# Lista todas as fontes de dados utilizadas pela análise.
+# Isso garante rastreabilidade e reprodutibilidade.
+fontes:
+  - nome: "Nome da Fonte"
+    tipo: "api|arquivo|url"      # Tipo de fonte
+    url: "https://..."           # URL da fonte (se aplicável)
+    arquivo: "nome_arquivo.xlsx" # Nome do arquivo (se aplicável)
+    endpoint: "/api/v2/..."      # Endpoint da API (se aplicável)
+    descricao: "O que contém"    # Descrição do conteúdo
+    frequencia: "mensal"         # Com que frequência é atualizado
+    
+  - nome: "Segunda Fonte"
+    tipo: "arquivo"
+    arquivo: "dados.parquet"
+    descricao: "Descrição"
+
+# -----------------------------------------------------------------------------
+# FILTROS (opcional)
+# -----------------------------------------------------------------------------
+# Documentação dos filtros aplicados aos dados.
+# Qualquer transformação que reduza o escopo dos dados originais.
+filtros:
+  periodo:
+    inicio: 2020
+    fim: 2030
+  
+  geografico:
+    pais: "United States"
+    estados: []                  # Lista vazia = todos
+    regioes: ["PJM", "ERCOT"]    # Lista específica
+  
+  categorias:
+    status: ["OP", "P", "V"]     # Códigos de status
+    tecnologias: []              # Vazio = todas
+  
+  valores:
+    capacidade_minima_mw: 0      # Filtro numérico
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS (opcional)
+# -----------------------------------------------------------------------------
+# Parâmetros de cálculo e processamento.
+parametros:
+  # Agrupamentos
+  agrupar_tecnologias: true      # Agrupar tecnologias similares
+  grupos_tecnologia:
+    Solar: ["Solar Photovoltaic", "Solar Thermal"]
+    Wind: ["Onshore Wind Turbine", "Offshore Wind Turbine"]
+    
+  # Conversões
+  unidade_capacidade: "GW"       # MW ou GW
+  
+  # Projeções
+  ano_base: 2024
+  horizonte: 2035
+
+# -----------------------------------------------------------------------------
+# OUTPUTS (opcional)
+# -----------------------------------------------------------------------------
+# Configuração dos arquivos de saída.
+outputs:
+  # Formatos de dados
+  formatos_dados: 
+    - "parquet"                  # Formato principal (eficiente)
+    - "xlsx"                     # Para visualização manual
+  
+  # Gráficos
+  formato_graficos: "png"        # png, svg, pdf
+  dpi: 150                       # Resolução
+  
+  # Estilo de gráficos
+  template: "plotly_white"       # Template Plotly
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Battery: "#e377c2"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# VALIDAÇÃO (opcional)
+# -----------------------------------------------------------------------------
+# Regras de validação para os dados processados.
+validacao:
+  capacidade_total_min_gw: 1000  # Capacidade mínima esperada
+  capacidade_total_max_gw: 5000  # Capacidade máxima esperada
+  anos_esperados: [2020, 2025, 2030]  # Anos que devem existir
+
+# -----------------------------------------------------------------------------
+# NOTAS (opcional)
+# -----------------------------------------------------------------------------
+# Qualquer informação adicional relevante.
+notas:
+  - "Dados de 2024 são preliminares"
+  - "Tecnologias agrupadas conforme metodologia EIA"
+  - "Capacidade em nameplate, não summer capacity"
+

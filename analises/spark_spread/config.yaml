@@ -1,0 +1,195 @@
+# =============================================================================
+# CONFIGURAÇÃO: Spark Spread
+# =============================================================================
+
+# Metadados
+nome: "Spark Spread"
+versao: "1.0.0"
+descricao: "Análise de spark spread (margem bruta teórica de usinas a gás natural)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "Preços de Eletricidade"
+    tipo: "analise_existente"
+    analise: "precos_wholesale"
+    descricao: "Preços wholesale de eletricidade por hub/RTO"
+    arquivo: "precos_diarios.parquet"
+  
+  - nome: "Preços de Gás Natural - Henry Hub"
+    tipo: "arquivo"
+    url: "https://www.eia.gov/dnav/ng/ng_pri_fut_s1_d.htm"
+    arquivo_base: "ng_henry_hub_daily.xls"
+    descricao: "Preços spot diários do Henry Hub (benchmark nacional)"
+    frequencia: "diaria"
+    documentacao: "https://www.eia.gov/dnav/ng/ng_pri_fut_s1_d.htm"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    inicio: 2024
+    fim: 2026
+    # Alinhado com precos_wholesale
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  # Eficiências térmicas por tipo de usina
+  eficiencias:
+    combined_cycle: 0.50  # 50% - Ciclo Combinado (CC)
+    combustion_turbine: 0.35  # 35% - Turbina de Combustão (CT)
+    media: 0.45  # Média ponderada
+  
+  # Mapeamento de hubs de eletricidade para hubs de gás natural
+  # Nota: Para simplificação inicial, usaremos Henry Hub para todos
+  # Futuramente pode-se mapear para hubs regionais específicos
+  hub_to_ng_hub:
+    "PJM WH Real Time Peak": "Henry Hub"
+    "Nepool MH DA LMP Peak": "Henry Hub"  # Algonquin Citygate seria mais preciso
+    "NP15 EZ Gen DA LMP Peak": "Henry Hub"  # SoCal Citygate seria mais preciso
+    "SP15 EZ Gen DA LMP Peak": "Henry Hub"  # SoCal Citygate seria mais preciso
+    "Indiana Hub RT Peak": "Henry Hub"
+    "Mid C Peak": "Henry Hub"
+    "Palo Verde Peak": "Henry Hub"
+  
+  # Conversão de unidades
+  # Preço gás natural: $/MMBtu
+  # Preço eletricidade: $/MWh
+  # Conversão: 1 MMBtu ≈ 0.293 MWh (assumindo eficiência 100%)
+  # Para eficiência η: 1 MMBtu gera η × 0.293 MWh
+  # Custo gás por MWh = Preço_gás / (η × 0.293)
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por RTO (reutilizar de precos_wholesale)
+  cores:
+    PJM: "#1f77b4"
+    "ISO-NE": "#ff7f0e"
+    "CAISO-N": "#2ca02c"
+    "CAISO-S": "#d62728"
+    MISO: "#9467bd"
+    BPA: "#8c564b"
+    Southwest: "#e377c2"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Spark spread é uma métrica teórica - não considera custos operacionais, O&M, etc."
+  - "Eficiência varia por tecnologia e condições operacionais"
+  - "Henry Hub é usado como benchmark nacional para todos os hubs (simplificação)"
+  - "Fórmula: Spark Spread = Preço Eletricidade ($/MWh) - (Preço Gás ($/MMBtu) / (Eficiência × 0.293))"
+  - "Período: 2024-2026 (alinhado com precos_wholesale)"
+
+# CONFIGURAÇÃO: Spark Spread
+# =============================================================================
+
+# Metadados
+nome: "Spark Spread"
+versao: "1.0.0"
+descricao: "Análise de spark spread (margem bruta teórica de usinas a gás natural)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "Preços de Eletricidade"
+    tipo: "analise_existente"
+    analise: "precos_wholesale"
+    descricao: "Preços wholesale de eletricidade por hub/RTO"
+    arquivo: "precos_diarios.parquet"
+  
+  - nome: "Preços de Gás Natural - Henry Hub"
+    tipo: "arquivo"
+    url: "https://www.eia.gov/dnav/ng/ng_pri_fut_s1_d.htm"
+    arquivo_base: "ng_henry_hub_daily.xls"
+    descricao: "Preços spot diários do Henry Hub (benchmark nacional)"
+    frequencia: "diaria"
+    documentacao: "https://www.eia.gov/dnav/ng/ng_pri_fut_s1_d.htm"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    inicio: 2024
+    fim: 2026
+    # Alinhado com precos_wholesale
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  # Eficiências térmicas por tipo de usina
+  eficiencias:
+    combined_cycle: 0.50  # 50% - Ciclo Combinado (CC)
+    combustion_turbine: 0.35  # 35% - Turbina de Combustão (CT)
+    media: 0.45  # Média ponderada
+  
+  # Mapeamento de hubs de eletricidade para hubs de gás natural
+  # Nota: Para simplificação inicial, usaremos Henry Hub para todos
+  # Futuramente pode-se mapear para hubs regionais específicos
+  hub_to_ng_hub:
+    "PJM WH Real Time Peak": "Henry Hub"
+    "Nepool MH DA LMP Peak": "Henry Hub"  # Algonquin Citygate seria mais preciso
+    "NP15 EZ Gen DA LMP Peak": "Henry Hub"  # SoCal Citygate seria mais preciso
+    "SP15 EZ Gen DA LMP Peak": "Henry Hub"  # SoCal Citygate seria mais preciso
+    "Indiana Hub RT Peak": "Henry Hub"
+    "Mid C Peak": "Henry Hub"
+    "Palo Verde Peak": "Henry Hub"
+  
+  # Conversão de unidades
+  # Preço gás natural: $/MMBtu
+  # Preço eletricidade: $/MWh
+  # Conversão: 1 MMBtu ≈ 0.293 MWh (assumindo eficiência 100%)
+  # Para eficiência η: 1 MMBtu gera η × 0.293 MWh
+  # Custo gás por MWh = Preço_gás / (η × 0.293)
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por RTO (reutilizar de precos_wholesale)
+  cores:
+    PJM: "#1f77b4"
+    "ISO-NE": "#ff7f0e"
+    "CAISO-N": "#2ca02c"
+    "CAISO-S": "#d62728"
+    MISO: "#9467bd"
+    BPA: "#8c564b"
+    Southwest: "#e377c2"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Spark spread é uma métrica teórica - não considera custos operacionais, O&M, etc."
+  - "Eficiência varia por tecnologia e condições operacionais"
+  - "Henry Hub é usado como benchmark nacional para todos os hubs (simplificação)"
+  - "Fórmula: Spark Spread = Preço Eletricidade ($/MWh) - (Preço Gás ($/MMBtu) / (Eficiência × 0.293))"
+  - "Período: 2024-2026 (alinhado com precos_wholesale)"
+

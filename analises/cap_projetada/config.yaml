@@ -1,0 +1,247 @@
+# =============================================================================
+# CONFIGURAÇÃO: Capacidade Projetada (Bottom-Up)
+# =============================================================================
+
+# Metadados
+nome: "Capacidade Projetada - Bottom-Up"
+versao: "1.0.0"
+descricao: "Projeção de capacidade baseada em projetos reais (EIA-860M)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA-860M"
+    tipo: "arquivo"
+    url: "https://www.eia.gov/electricity/data/eia860m/"
+    arquivo: "november_generator2025.xlsx"
+    descricao: "Inventário mensal de geradores - inclui Planned, Operating, Retired"
+    frequencia: "mensal"
+    sheets:
+      - Operating   # Geradores em operação
+      - Planned     # Geradores planejados
+      - Retired     # Geradores retirados
+    documentacao: "https://www.eia.gov/electricity/data/eia860m/"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    horizonte_inicio: 2024
+    horizonte_fim: 2035
+  
+  status_planejados:
+    # Status considerados como "planejados"
+    - "P"   # Planned
+    - "L"   # Regulatory Pending
+    - "T"   # Regulatory Approved
+    - "V"   # Under Construction
+    - "U"   # Under Construction (generating)
+    - "TS"  # Testing
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  # Download
+  timeout: 120
+  
+  # Agrupamento de tecnologias
+  # Mapeia tecnologias detalhadas para grupos agregados
+  grupos_tecnologia:
+    Solar:
+      - "Solar Photovoltaic"
+      - "Solar Thermal with Energy Storage"
+      - "Solar Thermal without Energy Storage"
+      - "Photovoltaic"
+    
+    Wind:
+      - "Onshore Wind Turbine"
+      - "Offshore Wind Turbine"
+      - "Wind Turbine"
+    
+    Battery:
+      - "Batteries"
+      - "Battery"
+      - "Energy Storage"
+    
+    Natural Gas:
+      - "Natural Gas Fired Combined Cycle"
+      - "Natural Gas Fired Combustion Turbine"
+      - "Natural Gas Internal Combustion Engine"
+      - "Natural Gas Steam Turbine"
+      - "Combined Cycle"
+      - "Combustion Turbine"
+    
+    Coal:
+      - "Conventional Steam Coal"
+      - "Coal"
+    
+    Nuclear:
+      - "Nuclear"
+    
+    Hydro:
+      - "Conventional Hydroelectric"
+      - "Pumped-Storage Hydraulic Turbine"
+      - "Hydroelectric Pumped Storage"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por grupo de tecnologia
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Battery: "#e377c2"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Projeção bottom-up baseada em projetos REAIS reportados ao EIA"
+  - "Fórmula: Capacidade(ano) = Capacidade(ano-1) + Adições - Retiradas"
+  - "Adições: sheet 'Planned' com data de entrada prevista"
+  - "Retiradas: coluna 'Planned Retirement Year' da sheet 'Operating'"
+  - "Mais precisa no curto prazo (2-3 anos) onde projetos são mais definidos"
+  - "Retiradas planejadas podem mudar conforme condições de mercado"
+  - "Dados atualizados mensalmente pela EIA"
+
+
+# =============================================================================
+
+# Metadados
+nome: "Capacidade Projetada - Bottom-Up"
+versao: "1.0.0"
+descricao: "Projeção de capacidade baseada em projetos reais (EIA-860M)"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "EIA-860M"
+    tipo: "arquivo"
+    url: "https://www.eia.gov/electricity/data/eia860m/"
+    arquivo: "november_generator2025.xlsx"
+    descricao: "Inventário mensal de geradores - inclui Planned, Operating, Retired"
+    frequencia: "mensal"
+    sheets:
+      - Operating   # Geradores em operação
+      - Planned     # Geradores planejados
+      - Retired     # Geradores retirados
+    documentacao: "https://www.eia.gov/electricity/data/eia860m/"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    horizonte_inicio: 2024
+    horizonte_fim: 2035
+  
+  status_planejados:
+    # Status considerados como "planejados"
+    - "P"   # Planned
+    - "L"   # Regulatory Pending
+    - "T"   # Regulatory Approved
+    - "V"   # Under Construction
+    - "U"   # Under Construction (generating)
+    - "TS"  # Testing
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  # Download
+  timeout: 120
+  
+  # Agrupamento de tecnologias
+  # Mapeia tecnologias detalhadas para grupos agregados
+  grupos_tecnologia:
+    Solar:
+      - "Solar Photovoltaic"
+      - "Solar Thermal with Energy Storage"
+      - "Solar Thermal without Energy Storage"
+      - "Photovoltaic"
+    
+    Wind:
+      - "Onshore Wind Turbine"
+      - "Offshore Wind Turbine"
+      - "Wind Turbine"
+    
+    Battery:
+      - "Batteries"
+      - "Battery"
+      - "Energy Storage"
+    
+    Natural Gas:
+      - "Natural Gas Fired Combined Cycle"
+      - "Natural Gas Fired Combustion Turbine"
+      - "Natural Gas Internal Combustion Engine"
+      - "Natural Gas Steam Turbine"
+      - "Combined Cycle"
+      - "Combustion Turbine"
+    
+    Coal:
+      - "Conventional Steam Coal"
+      - "Coal"
+    
+    Nuclear:
+      - "Nuclear"
+    
+    Hydro:
+      - "Conventional Hydroelectric"
+      - "Pumped-Storage Hydraulic Turbine"
+      - "Hydroelectric Pumped Storage"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por grupo de tecnologia
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Battery: "#e377c2"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Projeção bottom-up baseada em projetos REAIS reportados ao EIA"
+  - "Fórmula: Capacidade(ano) = Capacidade(ano-1) + Adições - Retiradas"
+  - "Adições: sheet 'Planned' com data de entrada prevista"
+  - "Retiradas: coluna 'Planned Retirement Year' da sheet 'Operating'"
+  - "Mais precisa no curto prazo (2-3 anos) onde projetos são mais definidos"
+  - "Retiradas planejadas podem mudar conforme condições de mercado"
+  - "Dados atualizados mensalmente pela EIA"
+

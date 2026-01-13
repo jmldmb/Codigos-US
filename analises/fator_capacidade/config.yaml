@@ -1,0 +1,207 @@
+# =============================================================================
+# CONFIGURAÇÃO: Fator de Capacidade
+# =============================================================================
+
+# Metadados
+nome: "Fator de Capacidade"
+versao: "1.0.0"
+descricao: "Cálculo do fator de capacidade por usina, tecnologia e região"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS (usa outputs das outras análises)
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "cap_historica"
+    tipo: "analise_interna"
+    path: "output/cap_historica/data"
+    arquivo: "capacidade_por_usina.parquet"
+    descricao: "Capacidade histórica por usina (API operating-generator-capacity)"
+  
+  - nome: "geracao"
+    tipo: "analise_interna"
+    path: "output/geracao/data"
+    arquivo: "geracao_por_usina.parquet"
+    descricao: "Geração por usina (API facility-fuel)"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    # Interseção dos períodos das duas fontes
+    inicio: 2020
+    fim: 2024
+  
+  # Filtros opcionais
+  estados: null
+  tecnologias: null
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  # Horas no ano para cálculo do fator de capacidade
+  horas_por_ano: 8760
+  
+  # Agrupamento de tecnologias (deve ser consistente com cap_historica e geracao)
+  grupos_tecnologia:
+    Solar:
+      - "Solar"
+      - "SUN"
+    Wind:
+      - "Wind"
+      - "WND"
+    Battery:
+      - "Battery"
+      - "Batteries"
+    Natural Gas:
+      - "Natural Gas"
+      - "NG"
+    Coal:
+      - "Coal"
+      - "COL"
+      - "BIT"
+    Nuclear:
+      - "Nuclear"
+      - "NUC"
+    Hydro:
+      - "Hydro"
+      - "WAT"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por grupo de tecnologia
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Battery: "#e377c2"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Fator de Capacidade = Geração (MWh) / (Capacidade (MW) × Horas no Período)"
+  - "Combina dados de cap_historica e geracao"
+  - "Join por plant_id para cruzar capacidade e geração"
+  - "Valores típicos: Solar ~25%, Wind ~35%, Nuclear ~90%, Hydro ~40%"
+  - "FC > 100% indica possíveis problemas nos dados fonte"
+
+# CONFIGURAÇÃO: Fator de Capacidade
+# =============================================================================
+
+# Metadados
+nome: "Fator de Capacidade"
+versao: "1.0.0"
+descricao: "Cálculo do fator de capacidade por usina, tecnologia e região"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-12"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS (usa outputs das outras análises)
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "cap_historica"
+    tipo: "analise_interna"
+    path: "output/cap_historica/data"
+    arquivo: "capacidade_por_usina.parquet"
+    descricao: "Capacidade histórica por usina (API operating-generator-capacity)"
+  
+  - nome: "geracao"
+    tipo: "analise_interna"
+    path: "output/geracao/data"
+    arquivo: "geracao_por_usina.parquet"
+    descricao: "Geração por usina (API facility-fuel)"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    # Interseção dos períodos das duas fontes
+    inicio: 2020
+    fim: 2024
+  
+  # Filtros opcionais
+  estados: null
+  tecnologias: null
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  # Horas no ano para cálculo do fator de capacidade
+  horas_por_ano: 8760
+  
+  # Agrupamento de tecnologias (deve ser consistente com cap_historica e geracao)
+  grupos_tecnologia:
+    Solar:
+      - "Solar"
+      - "SUN"
+    Wind:
+      - "Wind"
+      - "WND"
+    Battery:
+      - "Battery"
+      - "Batteries"
+    Natural Gas:
+      - "Natural Gas"
+      - "NG"
+    Coal:
+      - "Coal"
+      - "COL"
+      - "BIT"
+    Nuclear:
+      - "Nuclear"
+      - "NUC"
+    Hydro:
+      - "Hydro"
+      - "WAT"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+  
+  # Cores por grupo de tecnologia
+  cores:
+    Solar: "#ffcc00"
+    Wind: "#2ca02c"
+    Battery: "#e377c2"
+    Natural Gas: "#ff7f0e"
+    Coal: "#4d4d4d"
+    Nuclear: "#9467bd"
+    Hydro: "#1f77b4"
+    Other: "#7f7f7f"
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Fator de Capacidade = Geração (MWh) / (Capacidade (MW) × Horas no Período)"
+  - "Combina dados de cap_historica e geracao"
+  - "Join por plant_id para cruzar capacidade e geração"
+  - "Valores típicos: Solar ~25%, Wind ~35%, Nuclear ~90%, Hydro ~40%"
+  - "FC > 100% indica possíveis problemas nos dados fonte"
+
