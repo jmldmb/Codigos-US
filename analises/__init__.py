@@ -17,6 +17,7 @@ Análises disponíveis:
 - spark_spread: Spark spread (margem bruta teórica de usinas a gás natural)
 - carga_demanda_pjm: Carga/demanda horária do PJM
 - carga_demanda_ercot: Carga/demanda horária do ERCOT
+- price_futures_ercot: Preços de contratos futuros ERCOT (2025-2027)
 
 Uso:
     # Executar análise específica
@@ -30,6 +31,7 @@ Uso:
     python -m analises.spark_spread.analise
     python -m analises.carga_demanda_pjm.analise
     python -m analises.carga_demanda_ercot.analise
+    python -m analises.price_futures_ercot.analise
     
     # Via código
     from analises.cap_instalada import CapacidadeInstaladaAnalise
@@ -48,6 +50,7 @@ from .precos_retail import PrecosRetailAnalise
 from .spark_spread import SparkSpreadAnalise
 from .carga_demanda_pjm import CargaDemandaPJMAnalise
 from .carga_demanda_ercot import CargaDemandaERCOTAnalise
+from .price_futures_ercot import PriceFuturesERCOTAnalise
 
 __all__ = [
     'BaseAnalise',
@@ -61,5 +64,6 @@ __all__ = [
     'SparkSpreadAnalise',
     'CargaDemandaPJMAnalise',
     'CargaDemandaERCOTAnalise',
+    'PriceFuturesERCOTAnalise',
 ]
 

@@ -1,0 +1,102 @@
+# =============================================================================
+# CONFIGURAÇÃO: Preços de Futuros ERCOT
+# =============================================================================
+
+# Metadados
+nome: "Preços de Futuros ERCOT"
+versao: "1.0.0"
+descricao: "Preços de contratos futuros de eletricidade ERCOT via Bloomberg API"
+autor: "US Power Data System"
+ultima_atualizacao: "2026-01-23"
+
+# -----------------------------------------------------------------------------
+# FONTES DE DADOS
+# -----------------------------------------------------------------------------
+fontes:
+  - nome: "Bloomberg API"
+    tipo: "api"
+    url: "http://10.10.60.147/api/"
+    descricao: "API wrapper Bloomberg para dados de futuros ERCOT"
+    frequencia: "diaria"
+    metodo: "bdh"
+    campo: "PX_LAST"
+  
+  - nome: "Spot Price ERCOT"
+    tipo: "api"
+    ticker: "ERDAHBNT Index"
+    descricao: "Preço spot ERCOT North Hub"
+    frequencia: "diaria"
+
+# -----------------------------------------------------------------------------
+# FILTROS
+# -----------------------------------------------------------------------------
+filtros:
+  periodo:
+    inicio: "20250101"  # Jan 2025
+    fim: "20271231"      # Dec 2027
+  
+  contratos:
+    spot: "ERDAHBNT Index"
+    base_ticker: "FN3AM"  # Base para contratos futuros
+    padrao: "[BASE] [MONTH][YEAR] Index"
+    # Exemplo: FN3AM G26 Index (Feb 2026)
+
+# -----------------------------------------------------------------------------
+# PARÂMETROS
+# -----------------------------------------------------------------------------
+parametros:
+  timeout: 60
+  
+  # URL da API Bloomberg (wrapper interno)
+  bloomberg_api_url: "http://10.10.60.147/api/"
+  
+  # Códigos de meses para futuros (Bloomberg padrão)
+  month_codes:
+    "01": "F"  # January
+    "02": "G"  # February
+    "03": "H"  # March
+    "04": "J"  # April
+    "05": "K"  # May
+    "06": "M"  # June
+    "07": "N"  # July
+    "08": "Q"  # August
+    "09": "U"  # September
+    "10": "V"  # October
+    "11": "X"  # November
+    "12": "Z"  # December
+  
+  # Período de download
+  data_inicio: "20250101"
+  data_fim: "20271231"
+  
+  # Campos Bloomberg
+  campo_preco: "PX_LAST"
+
+# -----------------------------------------------------------------------------
+# OUTPUTS
+# -----------------------------------------------------------------------------
+outputs:
+  formatos_dados:
+    - "parquet"
+    - "xlsx"
+  
+  formato_graficos: "png"
+  dpi: 150
+
+# -----------------------------------------------------------------------------
+# VALIDAÇÃO
+# -----------------------------------------------------------------------------
+validacao:
+  registros_minimos: 100
+  valor_minimo: 0
+  valor_maximo: 10000  # $/MWh
+
+# -----------------------------------------------------------------------------
+# NOTAS
+# -----------------------------------------------------------------------------
+notas:
+  - "Dados de preços de contratos futuros ERCOT via Bloomberg"
+  - "Spot price: ERDAHBNT Index"
+  - "Futuros: FN3AM [MONTH][YEAR] Index (ex: FN3AM G26 Index = Feb 2026)"
+  - "Período: Jan 2025 - Dec 2027"
+  - "Códigos de meses seguem padrão Bloomberg: F=Jan, G=Feb, H=Mar, J=Apr, K=May, M=Jun, N=Jul, Q=Aug, U=Sep, V=Oct, X=Nov, Z=Dec"
